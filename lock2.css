@@ -1,0 +1,364 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family: Arial, sans-serif;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding:
+        env(safe-area-inset-top)
+        env(safe-area-inset-right)
+        env(safe-area-inset-bottom)
+        env(safe-area-inset-left);
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(255, 45, 122, 0.13),
+            transparent 45%
+        ),
+        #050505;
+
+    color: white;
+
+    position: relative;
+}
+
+
+/* =========================
+   STARS
+========================= */
+
+.stars {
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    opacity: .55;
+
+    animation: starMove linear infinite;
+}
+
+@keyframes starMove {
+
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: .6;
+    }
+
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   CARD
+========================= */
+
+.lock-card {
+    position: relative;
+    z-index: 2;
+
+    width: min(360px, calc(100vw - 24px));
+
+    padding: 30px 20px;
+
+    border-radius: 28px;
+
+    text-align: center;
+
+    background: rgba(15, 15, 15, .96);
+
+    border: 1px solid rgba(255,255,255,.12);
+
+    box-shadow:
+        0 0 35px rgba(255,45,122,.22);
+}
+
+
+/* =========================
+   VIDEO
+========================= */
+
+.dp {
+    width: 70px;
+    height: 70px;
+
+    margin: 0 auto 20px;
+
+    padding: 3px;
+
+    border-radius: 50%;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            45deg,
+            #ff2d7a,
+            #ff7eb3
+        );
+
+    box-shadow:
+        0 0 20px rgba(255,45,122,.55);
+}
+
+.dp video {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+h1 {
+    font-size: 42px;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 10px;
+
+    color: white;
+
+    text-shadow:
+        0 0 18px #ff2d7a;
+}
+
+.hint {
+    font-size: 14px;
+
+    line-height: 21px;
+
+    color: #ffb8d4;
+
+    margin-bottom: 24px;
+}
+
+
+/* =========================
+   PASSWORD
+========================= */
+
+.display {
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-bottom: 18px;
+
+    border-radius: 15px;
+
+    background: #101010;
+
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.dot {
+    width: 13px;
+    height: 13px;
+
+    border-radius: 50%;
+
+    background: #333;
+}
+
+.dot.active {
+    background: #ff2d7a;
+
+    box-shadow:
+        0 0 12px #ff2d7a;
+}
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+#message {
+    height: 24px;
+
+    margin-bottom: 5px;
+
+    font-size: 14px;
+
+    color: #ff6aa9;
+}
+
+
+/* =========================
+   KEYPAD
+========================= */
+
+.keypad {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 12px;
+
+    margin-top: 15px;
+}
+
+.key {
+    height: 62px;
+
+    border: 0;
+
+    border-radius: 17px;
+
+    background: #121212;
+
+    color: white;
+
+    font-size: 23px;
+
+    font-weight: 500;
+
+    outline: none;
+
+    -webkit-appearance: none;
+    appearance: none;
+
+    -webkit-user-select: none;
+    user-select: none;
+
+    touch-action: manipulation;
+
+    box-shadow:
+        0 0 10px rgba(255,45,122,.12);
+}
+
+.key:active {
+    background: #ff2d7a;
+
+    transform: scale(.94);
+}
+
+
+/* =========================
+   SHAKE
+========================= */
+
+.shake {
+    animation: shake .35s ease;
+}
+
+@keyframes shake {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-7px);
+    }
+
+    50% {
+        transform: translateX(7px);
+    }
+
+    75% {
+        transform: translateX(-7px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+
+/* =========================
+   SMALL IPHONE
+========================= */
+
+@media (max-width: 380px) {
+
+    .lock-card {
+        width: calc(100vw - 20px);
+
+        padding: 24px 14px;
+    }
+
+    .dp {
+        width: 62px;
+        height: 62px;
+
+        margin-bottom: 14px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .hint {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .key {
+        height: 56px;
+        font-size: 21px;
+        border-radius: 15px;
+    }
+
+    .keypad {
+        gap: 9px;
+    }
+}

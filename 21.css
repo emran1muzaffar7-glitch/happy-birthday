@@ -1,0 +1,815 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    overflow: hidden;
+    background: #020204;
+    color: #ff4f91;
+    font-family: "Courier New", monospace;
+}
+
+
+/* ===============================
+   SCREEN
+================================ */
+
+.game-screen {
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255, 50, 130, .11),
+            transparent 48%
+        ),
+        #020204;
+}
+
+
+/* ===============================
+   GRID
+================================ */
+
+.grid {
+    position: absolute;
+    inset: 0;
+
+    opacity: .12;
+
+    background-image:
+        linear-gradient(
+            rgba(255,79,145,.25) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,79,145,.25) 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            transparent,
+            black 25%,
+            black 75%,
+            transparent
+        );
+}
+
+
+/* ===============================
+   SCANLINES
+================================ */
+
+.scanlines {
+    position: absolute;
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 100;
+
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 3px,
+            rgba(255,255,255,.018) 4px
+        );
+}
+
+
+/* ===============================
+   HUD
+================================ */
+
+.hud {
+    position: absolute;
+
+    top: 25px;
+    left: 30px;
+    right: 30px;
+
+    display: flex;
+    justify-content: space-between;
+
+    z-index: 20;
+}
+
+.hud-box {
+    padding: 9px 14px;
+
+    border: 1px solid rgba(255,79,145,.35);
+
+    background:
+        rgba(255,79,145,.04);
+
+    color: #ff72a8;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+}
+
+.dot {
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+
+    margin-right: 7px;
+
+    border-radius: 50%;
+
+    background: #ff4f91;
+
+    box-shadow: 0 0 10px #ff4f91;
+
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+
+    50% {
+        opacity: .25;
+    }
+}
+
+
+/* ===============================
+   MAIN
+================================ */
+
+.game-main {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 90vw;
+    max-width: 650px;
+
+    transform: translate(-50%, -50%);
+
+    text-align: center;
+}
+
+
+/* ===============================
+   LABELS
+================================ */
+
+.system-label {
+    font-size: 10px;
+
+    letter-spacing: 5px;
+
+    color: rgba(255,120,170,.6);
+
+    margin-bottom: 15px;
+}
+
+.instruction {
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    color: rgba(255,255,255,.38);
+
+    margin-bottom: 20px;
+}
+
+
+/* ===============================
+   LEVEL STAGE
+================================ */
+
+.level-stage {
+    position: relative;
+
+    width: 100%;
+    height: 250px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* ===============================
+   OLD + NEW LEVEL
+================================ */
+
+.old-level,
+.new-level {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 260px;
+    height: 230px;
+
+    transform:
+        translate(-50%, -50%);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+}
+
+.new-level {
+    z-index: 1;
+
+    opacity: .2;
+}
+
+.old-level {
+    z-index: 5;
+
+    cursor: grab;
+
+    touch-action: none;
+
+    user-select: none;
+
+    transition:
+        opacity .35s ease;
+}
+
+.old-level.dragging {
+    cursor: grabbing;
+}
+
+
+/* ===============================
+   VERSION
+================================ */
+
+.version-label {
+    margin-bottom: 5px;
+
+    font-size: 9px;
+
+    letter-spacing: 4px;
+
+    color: rgba(255,255,255,.4);
+}
+
+
+/* ===============================
+   NUMBERS
+================================ */
+
+.number {
+    font-size: clamp(115px, 25vw, 190px);
+
+    line-height: .85;
+
+    font-weight: 900;
+
+    letter-spacing: -8px;
+}
+
+.twenty {
+    color: #ff4f91;
+
+    text-shadow:
+        0 0 12px #ff4f91,
+        0 0 35px #ff4f91,
+        0 0 70px rgba(255,79,145,.65);
+}
+
+.twenty-one {
+    color: white;
+
+    text-shadow:
+        0 0 10px #ff4f91,
+        0 0 30px #ff4f91,
+        0 0 70px #ff4f91;
+}
+
+
+/* ===============================
+   DRAG HINT
+================================ */
+
+.drag-hint {
+    margin-top: 16px;
+
+    font-size: 8px;
+
+    letter-spacing: 3px;
+
+    color: rgba(255,120,170,.55);
+
+    animation:
+        hintMove 1.5s ease-in-out infinite;
+}
+
+@keyframes hintMove {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(8px);
+    }
+}
+
+
+/* ===============================
+   UPDATING
+================================ */
+
+.updating {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 90%;
+
+    transform:
+        translate(-50%, -50%)
+        scale(.9);
+
+    opacity: 0;
+    visibility: hidden;
+
+    z-index: 20;
+
+    transition:
+        opacity .6s ease,
+        transform .8s ease;
+}
+
+.updating.show {
+    opacity: 1;
+    visibility: visible;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+}
+
+.update-title {
+    font-size:
+        clamp(28px, 7vw, 55px);
+
+    font-weight: 900;
+
+    letter-spacing: 5px;
+
+    color: #ff4f91;
+
+    text-shadow:
+        0 0 15px #ff4f91,
+        0 0 40px rgba(255,79,145,.7);
+}
+
+.dots::after {
+    content: "";
+
+    animation:
+        updateDots 1.4s infinite;
+}
+
+@keyframes updateDots {
+
+    0% {
+        content: "";
+    }
+
+    33% {
+        content: ".";
+    }
+
+    66% {
+        content: "..";
+    }
+
+    100% {
+        content: "...";
+    }
+}
+
+.update-subtitle {
+    margin-top: 10px;
+
+    font-size: 9px;
+
+    letter-spacing: 3px;
+
+    color: rgba(255,255,255,.4);
+}
+
+
+/* ===============================
+   PROGRESS
+================================ */
+
+.progress-wrapper {
+    width: min(450px, 80vw);
+
+    margin: 35px auto 0;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+
+    padding: 2px;
+
+    border:
+        1px solid rgba(255,79,145,.5);
+
+    background: #08080b;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #d91d68,
+            #ff4f91,
+            #ffb0cc
+        );
+
+    box-shadow:
+        0 0 15px #ff4f91;
+}
+
+.progress-percent {
+    margin-top: 10px;
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    color: #ff72a8;
+}
+
+.update-status {
+    margin-top: 20px;
+
+    font-size: 8px;
+
+    letter-spacing: 3px;
+
+    color: rgba(255,255,255,.4);
+}
+
+
+/* ===============================
+   FINAL SCREEN
+================================ */
+
+.final-screen {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 95vw;
+
+    transform:
+        translate(-50%, -50%)
+        scale(.75);
+
+    opacity: 0;
+    visibility: hidden;
+
+    z-index: 30;
+
+    transition:
+        opacity 1s ease,
+        transform 1.2s
+        cubic-bezier(.2,.8,.2,1);
+}
+
+.final-screen.show {
+    opacity: 1;
+    visibility: visible;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+}
+
+.final-version {
+    font-size: 9px;
+
+    letter-spacing: 5px;
+
+    color: rgba(255,255,255,.45);
+}
+
+.final-number {
+    margin-top: 5px;
+
+    font-size:
+        clamp(130px, 30vw, 210px);
+
+    line-height: .9;
+
+    font-weight: 900;
+
+    color: #ff4f91;
+
+    text-shadow:
+        0 0 15px #ff4f91,
+        0 0 40px #ff4f91,
+        0 0 90px rgba(255,79,145,.8);
+
+    animation:
+        finalGlow 2s infinite;
+}
+
+@keyframes finalGlow {
+
+    50% {
+        filter: brightness(1.35);
+    }
+}
+
+
+/* ===============================
+   CHECKS
+================================ */
+
+.checks {
+    margin-top: 20px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: #ff72a8;
+}
+
+.checks div {
+    opacity: 0;
+
+    animation:
+        checkIn .5s ease forwards;
+}
+
+.checks div:nth-child(1) {
+    animation-delay: .4s;
+}
+
+.checks div:nth-child(2) {
+    animation-delay: .8s;
+}
+
+.checks div:nth-child(3) {
+    animation-delay: 1.2s;
+}
+
+@keyframes checkIn {
+
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* ===============================
+   BIRTHDAY MESSAGE
+================================ */
+
+.birthday-line {
+    margin-top: 28px;
+
+    font-size:
+        clamp(17px, 4vw, 28px);
+
+    font-weight: 900;
+
+    letter-spacing: 4px;
+
+    color: white;
+
+    text-shadow:
+        0 0 12px #ff4f91;
+}
+
+.jaan {
+    margin-top: 9px;
+
+    font-size: 13px;
+
+    letter-spacing: 4px;
+
+    color: #ff72a8;
+}
+
+.final-message {
+    margin-top: 22px;
+
+    font-size: 9px;
+
+    letter-spacing: 4px;
+
+    color: rgba(255,120,170,.55);
+}
+
+
+/* ===============================
+   BOTTOM HUD
+================================ */
+
+.bottom-hud {
+    position: absolute;
+
+    left: 30px;
+    right: 30px;
+    bottom: 25px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    z-index: 20;
+
+    font-size: 8px;
+
+    letter-spacing: 2px;
+
+    color: rgba(255,120,170,.5);
+}
+
+
+/* ===============================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+
+    .hud {
+        left: 15px;
+        right: 15px;
+        top: 15px;
+    }
+
+    .hud-box {
+        padding: 7px 9px;
+        font-size: 8px;
+    }
+
+    .game-main {
+        width: 94vw;
+    }
+
+    .level-stage {
+        height: 220px;
+    }
+
+    .old-level,
+    .new-level {
+        width: 220px;
+        height: 210px;
+    }
+
+    .number {
+        font-size: 115px;
+    }
+
+    .instruction {
+        font-size: 7px;
+    }
+
+    .bottom-hud {
+        left: 15px;
+        right: 15px;
+        bottom: 15px;
+
+        font-size: 7px;
+    }
+
+    .birthday-line {
+        letter-spacing: 2px;
+    }
+}
+
+/*==========================
+  BACK BUTTON
+==========================*/
+
+.back{
+
+position:fixed;
+
+left:25px;
+
+bottom:25px;
+
+z-index:9999;
+
+}
+
+.back a{
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+padding:14px 28px;
+
+border-radius:50px;
+
+text-decoration:none;
+
+background:linear-gradient(
+45deg,
+#ff2d7a,
+#ff5fa2
+);
+
+color:white;
+
+font-weight:600;
+
+transition:.35s;
+
+box-shadow:
+0 0 20px rgba(255,45,122,.4);
+
+}
+
+.back a:hover{
+
+transform:translateY(-4px);
+
+box-shadow:
+0 0 35px rgba(255,45,122,.7);
+
+}
+#skipBtn{
+
+position:absolute;
+
+right:20px;
+top:20px;
+
+padding:8px 18px;
+
+border:none;
+border-radius:25px;
+
+background:#ff2d7a;
+
+color:#fff;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+#skipBtn:hover{
+
+transform:scale(1.05);
+
+}

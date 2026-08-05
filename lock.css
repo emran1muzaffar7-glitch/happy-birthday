@@ -1,0 +1,452 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    min-height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding:
+        env(safe-area-inset-top)
+        env(safe-area-inset-right)
+        env(safe-area-inset-bottom)
+        env(safe-area-inset-left);
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(255, 45, 122, 0.13),
+            transparent 45%
+        ),
+        #050505;
+
+    color: #fff;
+
+    position: relative;
+    isolation: isolate;
+}
+
+
+/* =========================
+   LIGHT BACKGROUND GLOW
+   ========================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+
+    width: 280px;
+    height: 280px;
+
+    top: -130px;
+    right: -100px;
+
+    border-radius: 50%;
+
+    background: #ff2d7a;
+
+    opacity: .20;
+
+    filter: blur(65px);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+
+    position: fixed;
+
+    width: 250px;
+    height: 250px;
+
+    bottom: -120px;
+    left: -90px;
+
+    border-radius: 50%;
+
+    background: #ff5fa2;
+
+    opacity: .13;
+
+    filter: blur(60px);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+
+/* =========================
+   STARS
+   ========================= */
+
+.stars {
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: #fff;
+
+    will-change: transform;
+
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+
+    from {
+        transform: translate3d(0, -15px, 0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: .7;
+    }
+
+    to {
+        transform: translate3d(0, 105vh, 0);
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   CARD
+   ========================= */
+
+.lock-card {
+    position: relative;
+
+    z-index: 5;
+
+    width: min(360px, calc(100vw - 28px));
+
+    padding: 30px 20px;
+
+    text-align: center;
+
+    border-radius: 28px;
+
+    background: rgba(18, 18, 18, .96);
+
+    border: 1px solid rgba(255, 255, 255, .12);
+
+    box-shadow:
+        0 0 30px rgba(255, 45, 122, .20);
+}
+
+
+/* =========================
+   PROFILE
+   ========================= */
+
+.profile {
+    width: 82px;
+    height: 82px;
+
+    margin: 0 auto 18px;
+
+    padding: 3px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            45deg,
+            #ff2d7a,
+            #ff7eb3
+        );
+
+    box-shadow:
+        0 0 18px rgba(255, 45, 122, .5);
+}
+
+.profile img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+}
+
+
+/* =========================
+   TITLE
+   ========================= */
+
+h1 {
+    font-size: 42px;
+
+    letter-spacing: 4px;
+
+    line-height: 1.1;
+
+    color: #fff;
+
+    margin-bottom: 10px;
+
+    text-shadow:
+        0 0 16px #ff2d7a;
+}
+
+.hint {
+    font-size: 14px;
+
+    line-height: 21px;
+
+    color: #ffb8d4;
+
+    margin-bottom: 24px;
+}
+
+
+/* =========================
+   PASSWORD DISPLAY
+   ========================= */
+
+.display {
+    height: 58px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-bottom: 18px;
+
+    border-radius: 15px;
+
+    background: #101010;
+
+    border: 1px solid rgba(255,255,255,.08);
+}
+
+.dot {
+    width: 13px;
+    height: 13px;
+
+    border-radius: 50%;
+
+    background: #333;
+}
+
+.dot.active {
+    background: #ff2d7a;
+
+    box-shadow:
+        0 0 11px #ff2d7a;
+}
+
+
+/* =========================
+   MESSAGE
+   ========================= */
+
+#message {
+    height: 22px;
+
+    margin-bottom: 5px;
+
+    font-size: 14px;
+
+    color: #ff6aa9;
+}
+
+
+/* =========================
+   KEYPAD
+   ========================= */
+
+.keypad {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 12px;
+
+    margin-top: 18px;
+}
+
+.key {
+    width: 100%;
+    height: 62px;
+
+    border: 0;
+
+    border-radius: 17px;
+
+    background: #121212;
+
+    color: #fff;
+
+    font-size: 23px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 9px rgba(255,45,122,.11);
+
+    outline: none;
+
+    touch-action: manipulation;
+
+    user-select: none;
+
+    -webkit-user-select: none;
+}
+
+.key:active {
+    background: #ff2d7a;
+
+    transform: scale(.94);
+
+    box-shadow:
+        0 0 17px rgba(255,45,122,.7);
+}
+
+.key:focus,
+.key:focus-visible {
+    outline: none;
+}
+
+
+/* Desktop only */
+
+@media (hover: hover) {
+
+    .key:hover {
+        background: #1c1c1c;
+
+        box-shadow:
+            0 0 17px rgba(255,45,122,.45);
+    }
+
+}
+
+
+/* =========================
+   SHAKE
+   ========================= */
+
+.shake {
+    animation: shake .3s ease;
+}
+
+@keyframes shake {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-7px);
+    }
+
+    50% {
+        transform: translateX(7px);
+    }
+
+    75% {
+        transform: translateX(-7px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+
+/* =========================
+   SMALL PHONES
+   ========================= */
+
+@media (max-width: 380px) {
+
+    .lock-card {
+        width: calc(100vw - 22px);
+
+        padding: 24px 14px;
+    }
+
+    .profile {
+        width: 72px;
+        height: 72px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+
+    .hint {
+        font-size: 13px;
+    }
+
+    .keypad {
+        gap: 9px;
+    }
+
+    .key {
+        height: 57px;
+        font-size: 21px;
+    }
+}
+
+
+/* =========================
+   REDUCED MOTION
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .star {
+        animation: none;
+    }
+
+    .key {
+        transition: none;
+    }
+}

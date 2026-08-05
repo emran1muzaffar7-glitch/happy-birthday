@@ -1,0 +1,849 @@
+/* =====================================================
+   MEMORY.CSS
+   Our Memories ♡
+   ===================================================== */
+
+
+/* ================= RESET ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* ================= BODY ================= */
+
+body {
+    min-height: 100vh;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #24111d 0%,
+            #0b090c 45%,
+            #050506 100%
+        );
+
+    color: #ffffff;
+}
+
+
+/* ================= MAIN PAGE ================= */
+
+.memory-page {
+    width: 94%;
+    max-width: 1150px;
+
+    margin: 20px auto;
+
+    background: rgba(10, 8, 11, 0.94);
+
+    border: 1px solid rgba(255, 75, 145, 0.35);
+
+    border-radius: 22px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 0 50px rgba(255, 45, 125, 0.12),
+        inset 0 0 40px rgba(255, 45, 125, 0.03);
+}
+
+
+/* =====================================================
+   HEADER
+   ===================================================== */
+
+.header {
+    min-height: 82px;
+
+    padding: 15px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+
+/* ================= LOGO ================= */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+.logo-heart {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #ff4f91;
+
+    border-radius: 50%;
+
+    color: #fff;
+
+    font-size: 23px;
+
+    box-shadow:
+        0 0 20px rgba(255, 79, 145, 0.55);
+}
+
+
+.logo h1 {
+    font-size: 22px;
+
+    color: #ffffff;
+}
+
+
+.logo p {
+    margin-top: 3px;
+
+    font-size: 12px;
+
+    color: #b9adb3;
+}
+
+
+/* ================= NAVIGATION ================= */
+
+nav {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+}
+
+
+nav a {
+    color: #ddd;
+
+    text-decoration: none;
+
+    padding: 10px 16px;
+
+    border-radius: 22px;
+
+    font-size: 14px;
+
+    transition: 0.25s ease;
+}
+
+
+nav a:hover {
+    color: #ff5b9b;
+
+    background: rgba(255, 79, 145, 0.08);
+}
+
+
+nav a.active {
+    color: white;
+
+    background: #f34e8c;
+
+    box-shadow:
+        0 0 18px rgba(243, 78, 140, 0.35);
+}
+
+
+/* =====================================================
+   INTRO
+   ===================================================== */
+
+.intro {
+    position: relative;
+
+    text-align: center;
+
+    padding: 42px 20px 25px;
+}
+
+
+.intro h2 {
+    font-size: clamp(28px, 4vw, 42px);
+
+    letter-spacing: -1px;
+}
+
+
+.intro h2 span {
+    color: #ff5596;
+
+    text-shadow:
+        0 0 15px rgba(255, 85, 150, 0.7);
+}
+
+
+.intro p {
+    margin-top: 10px;
+
+    color: #aaa;
+
+    font-size: 15px;
+}
+
+
+/* ================= FLOATING HEARTS ================= */
+
+.floating-heart {
+    position: absolute;
+
+    color: #ff4e92;
+
+    font-size: 42px;
+
+    opacity: 0.8;
+
+    text-shadow:
+        0 0 15px #ff3f87;
+
+    animation: floatingHeart 3s ease-in-out infinite;
+}
+
+
+.heart-1 {
+    left: 8%;
+
+    top: 35px;
+}
+
+
+.heart-2 {
+    right: 8%;
+
+    top: 45px;
+
+    animation-delay: 1s;
+}
+
+
+@keyframes floatingHeart {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+
+/* =====================================================
+   TIMELINE
+   ===================================================== */
+
+.memory-timeline {
+    position: relative;
+
+    padding: 25px 55px 50px;
+}
+
+
+/* ================= CENTER LINE ================= */
+
+.memory-timeline::before {
+    content: "";
+
+    position: absolute;
+
+    top: 25px;
+    bottom: 40px;
+
+    left: 50%;
+
+    width: 3px;
+
+    transform: translateX(-50%);
+
+    background:
+        linear-gradient(
+            to bottom,
+            transparent,
+            #ff4f91 5%,
+            #ff4f91 95%,
+            transparent
+        );
+
+    box-shadow:
+        0 0 12px rgba(255, 67, 137, 0.75);
+}
+
+
+/* =====================================================
+   MEMORY ITEM
+   ===================================================== */
+
+.memory-item {
+    position: relative;
+
+    min-height: 250px;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    column-gap: 70px;
+
+    align-items: center;
+
+    margin-bottom: 35px;
+}
+
+
+/* LEFT VIDEO */
+
+.memory-item.left .video-box {
+    grid-column: 1;
+    justify-self: end;
+}
+
+
+/* RIGHT VIDEO */
+
+.memory-item.right .video-box {
+    grid-column: 2;
+    justify-self: start;
+}
+
+
+/* CONNECTOR */
+
+.memory-item::after {
+    content: "";
+
+    position: absolute;
+
+    top: 50%;
+
+    width: 70px;
+    height: 3px;
+
+    background: #ff4f91;
+
+    box-shadow:
+        0 0 10px rgba(255, 79, 145, 0.7);
+
+    z-index: 0;
+}
+
+
+/* LEFT → CENTER */
+
+.memory-item.left::after {
+    right: 50%;
+}
+
+
+/* RIGHT → CENTER */
+
+.memory-item.right::after {
+    left: 50%;
+}
+
+
+/* VIDEO ABOVE LINE */
+
+.video-box,
+.memory-text {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* HEART ABOVE EVERYTHING */
+
+.timeline-dot {
+    z-index: 3;
+}
+
+/* =====================================================
+   VIDEO BOX
+   ===================================================== */
+
+.video-box {
+    position: relative;
+
+    width: 100%;
+
+    max-width: 370px;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    border-radius: 17px;
+
+    border: 2px solid #ff4f91;
+
+    background: #130d12;
+
+    box-shadow:
+        0 0 18px rgba(255, 66, 139, 0.30);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.video-box:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 0 30px rgba(255, 66, 139, 0.55);
+}
+
+
+/* ================= VIDEO ================= */
+
+.video-box video {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    background: #080608;
+}
+
+
+/* ================= NUMBER ================= */
+
+.video-number {
+    position: absolute;
+
+    left: 10px;
+    bottom: 9px;
+
+    padding: 5px 9px;
+
+    border-radius: 7px;
+
+    background: rgba(0, 0, 0, 0.75);
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   TEXT
+   ===================================================== */
+
+.memory-text {
+    max-width: 330px;
+}
+
+
+.memory-text h3 {
+    color: #ffffff;
+
+    font-size: 25px;
+
+    margin-bottom: 12px;
+}
+
+
+.memory-text h3 span {
+    color: #ff4f91;
+
+    font-size: 20px;
+}
+
+
+.memory-text p {
+    color: #aaa;
+
+    line-height: 1.7;
+
+    font-size: 15px;
+}
+
+
+/* =====================================================
+   TIMELINE DOT
+   ===================================================== */
+
+.timeline-dot {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #ff4f91;
+
+    border: 4px solid #160c12;
+
+    color: white;
+
+    font-size: 13px;
+
+    z-index: 5;
+
+    box-shadow:
+        0 0 0 2px #ff4f91,
+        0 0 20px rgba(255, 79, 145, 0.8);
+}
+
+
+/* =====================================================
+   HORIZONTAL CONNECTOR
+   ===================================================== */
+
+.memory-item::after {
+    z-index: 0;
+}
+
+.video-box,
+.memory-text {
+    position: relative;
+    z-index: 2;
+}
+
+.timeline-dot {
+    z-index: 3;
+}
+
+/* LEFT VIDEO → CENTER */
+
+.memory-item.left::after {
+    right: 50%;
+}
+
+
+/* RIGHT VIDEO → CENTER */
+
+.memory-item.right::after {
+    left: 50%;
+}
+
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.footer {
+    margin: 0 70px 35px;
+
+    padding: 18px 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    border-radius: 15px;
+
+    border: 1px solid rgba(255, 79, 145, 0.28);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255, 79, 145, 0.08),
+            rgba(255, 79, 145, 0.02)
+        );
+}
+
+
+.footer > span {
+    color: #ff4f91;
+
+    font-size: 27px;
+
+    text-shadow:
+        0 0 12px #ff4f91;
+}
+
+
+.footer strong {
+    color: #ff70a6;
+
+    font-size: 15px;
+}
+
+
+.footer p {
+    color: #999;
+
+    margin-top: 4px;
+
+    font-size: 13px;
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 750px) {
+
+    .memory-timeline {
+        padding: 20px 8px 30px;
+    }
+
+    .memory-timeline::before {
+        left: 50%;
+        top: 20px;
+        bottom: 25px;
+    }
+
+    .memory-item,
+    .memory-item.left,
+    .memory-item.right {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 42px;
+        min-height: 190px;
+        margin-bottom: 28px;
+        align-items: center;
+    }
+
+    /* VIDEO KO CENTER SE THODA DOOR */
+
+    .memory-item.left .video-box {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: end;
+        margin-right: 8px;
+    }
+
+    .memory-item.right .video-box {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: start;
+        margin-left: 8px;
+    }
+
+    .memory-item .video-box {
+        width: 130px;
+        max-width: 130px;
+        aspect-ratio: 16 / 9;
+        border-radius: 11px;
+    }
+
+    /* TEXT */
+
+    .memory-item.left .memory-text {
+        grid-column: 2;
+        grid-row: 1;
+        text-align: left;
+    }
+
+    .memory-item.right .memory-text {
+        grid-column: 1;
+        grid-row: 1;
+        text-align: right;
+    }
+
+    .memory-text {
+        max-width: 135px;
+    }
+
+    .memory-text h3 {
+        font-size: 16px;
+        margin-bottom: 6px;
+    }
+
+    .memory-text p {
+        font-size: 10px;
+        line-height: 1.45;
+    }
+
+    /* CENTER HEART */
+
+    .timeline-dot {
+        left: 50%;
+        top: 50%;
+        width: 25px;
+        height: 25px;
+        font-size: 9px;
+        z-index: 5;
+    }
+
+    /* CHHOTI CONNECTING LINE */
+
+    .memory-item::after {
+        width: 24px;
+        height: 2px;
+        top: 50%;
+        z-index: 1;
+        display: block;
+    }
+
+    .memory-item.left::after {
+        right: 50%;
+        left: auto;
+    }
+
+    .memory-item.right::after {
+        left: 50%;
+        right: auto;
+    }
+
+    /* VIDEO LINE KE UPAR */
+
+    .video-box {
+        position: relative;
+        z-index: 2;
+    }
+
+    .memory-text {
+        position: relative;
+        z-index: 2;
+    }
+}
+/*==========================
+  BACK BUTTON
+==========================*/
+
+.back{
+
+position:fixed;
+
+left:25px;
+
+bottom:25px;
+
+z-index:9999;
+
+}
+
+.back a{
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+padding:14px 28px;
+
+border-radius:50px;
+
+text-decoration:none;
+
+background:linear-gradient(
+45deg,
+#ff2d7a,
+#ff5fa2
+);
+
+color:white;
+
+font-weight:600;
+
+transition:.35s;
+
+box-shadow:
+0 0 20px rgba(255,45,122,.4);
+
+}
+
+.back a:hover{
+
+transform:translateY(-4px);
+
+box-shadow:
+0 0 35px rgba(255,45,122,.7);
+
+}
+#skipBtn{
+
+position:absolute;
+
+right:20px;
+top:20px;
+
+padding:8px 18px;
+
+border:none;
+border-radius:25px;
+
+background:#ff2d7a;
+
+color:#fff;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+#skipBtn:hover{
+
+transform:scale(1.05);
+
+}
+video:fullscreen {
+    object-fit: contain !important;
+    width: 100%;
+    height: 100%;
+    background: black;
+}
+
+video:-webkit-full-screen {
+    object-fit: contain !important;
+    width: 100%;
+    height: 100%;
+    background: black;
+}
+/* ================= VIDEO 02 & 04 TEXT ================= */
+
+/* PC */
+@media (min-width: 751px) {
+
+    .memory-item.right .memory-text {
+        transform: translate(300px, -95px);
+    }
+
+}
+
+
+/* PHONE */
+@media (max-width: 750px) {
+
+    .memory-item.right .memory-text {
+        transform: translateX(35px);
+    }
+
+}

@@ -1,0 +1,662 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100%;
+    background: #030305;
+    color: white;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+
+.reason-page {
+    position: relative;
+    min-height: 100vh;
+    padding: 70px 25px 100px;
+    overflow: hidden;
+}
+
+
+/* ===============================
+   BACKGROUND
+================================ */
+
+.page-glow {
+    position: fixed;
+    left: 50%;
+    top: 25%;
+    width: 500px;
+    height: 500px;
+
+    transform: translate(-50%, -50%);
+
+    background: rgba(255, 55, 135, 0.07);
+
+    filter: blur(100px);
+
+    pointer-events: none;
+}
+
+
+/* ===============================
+   HEADER
+================================ */
+
+.reason-header {
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+
+    margin-bottom: 55px;
+}
+
+.small-heart {
+    color: #ff4f91;
+
+    font-size: 28px;
+
+    margin-bottom: 15px;
+
+    text-shadow:
+        0 0 12px #ff4f91,
+        0 0 30px rgba(255, 79, 145, 0.6);
+}
+
+.reason-header h1 {
+    color: #ff72a8;
+
+    font-size: clamp(28px, 5vw, 52px);
+
+    font-weight: 800;
+
+    letter-spacing: 5px;
+
+    text-shadow:
+        0 0 15px rgba(255, 79, 145, 0.7);
+}
+
+.reason-header p {
+    margin-top: 12px;
+
+    color: #d99aae;
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+}
+
+
+/* ===============================
+   POEMS
+================================ */
+
+.poems {
+    position: relative;
+    z-index: 2;
+
+    width: min(850px, 100%);
+
+    margin: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 28px;
+}
+
+
+/* ===============================
+   POEM CARD
+================================ */
+
+.poem-card {
+    position: relative;
+
+    padding: 34px 38px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 79, 145, 0.08),
+            rgba(255, 255, 255, 0.015)
+        );
+
+    border: 1px solid rgba(255, 79, 145, 0.25);
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 15px 50px rgba(0, 0, 0, 0.45),
+        inset 0 0 30px rgba(255, 79, 145, 0.025);
+}
+
+
+/* top pink line */
+
+.poem-card::before {
+    content: "";
+
+    position: absolute;
+
+    left: 30px;
+    right: 30px;
+    top: 0;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #ff4f91,
+            transparent
+        );
+
+    opacity: 0.7;
+}
+
+
+/* ===============================
+   NUMBER
+================================ */
+
+.poem-number {
+    margin-bottom: 22px;
+
+    color: #ff5b98;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 4px;
+
+    text-align: center;
+
+    text-shadow:
+        0 0 10px rgba(255, 79, 145, 0.7);
+}
+
+
+/* ===============================
+   POEM TEXT
+================================ */
+
+.poem-text {
+    text-align: center;
+}
+
+.poem-text p {
+    color: #f3dce5;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 17px;
+
+    line-height: 2;
+
+    font-weight: 400;
+}
+
+
+/* ===============================
+   FOOTER
+================================ */
+
+.reason-footer {
+    position: relative;
+
+    z-index: 2;
+
+    width: min(700px, 90%);
+
+    margin: 55px auto 0;
+
+    text-align: center;
+}
+
+.footer-line {
+    width: 100px;
+    height: 1px;
+
+    margin: 12px auto;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #ff4f91,
+            transparent
+        );
+}
+
+.reason-footer p {
+    color: #ff8ab5;
+
+    font-family: Georgia, serif;
+
+    font-size: 14px;
+
+    font-style: italic;
+
+    letter-spacing: 1px;
+}
+
+
+/* ===============================
+   BACK BUTTON
+================================ */
+
+.back-button {
+    position: fixed;
+
+    right: 25px;
+    bottom: 22px;
+
+    z-index: 10;
+
+    padding: 10px 18px;
+
+    border-radius: 25px;
+
+    border: 1px solid rgba(255, 79, 145, 0.6);
+
+    background:
+        rgba(255, 79, 145, 0.10);
+
+    color: #ff72a8;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    transition:
+        0.25s ease;
+}
+
+.back-button:hover {
+    background: #ff4f91;
+
+    color: white;
+
+    box-shadow:
+        0 0 20px rgba(255, 79, 145, 0.6);
+}
+
+
+/* ===============================
+   PHONE
+================================ */
+
+@media (max-width: 600px) {
+
+    .reason-page {
+        padding:
+            45px 15px 90px;
+    }
+
+    .reason-header {
+        margin-bottom: 35px;
+    }
+
+    .reason-header h1 {
+        font-size: 25px;
+
+        letter-spacing: 3px;
+    }
+
+    .reason-header p {
+        font-size: 10px;
+
+        letter-spacing: 1.5px;
+    }
+
+    .poems {
+        gap: 20px;
+    }
+
+    .poem-card {
+        padding:
+            27px 18px;
+    }
+
+    .poem-card::before {
+        left: 20px;
+        right: 20px;
+    }
+
+    .poem-number {
+        margin-bottom: 18px;
+
+        font-size: 10px;
+
+        letter-spacing: 3px;
+    }
+
+    .poem-text p {
+        font-size: 15px;
+
+        line-height: 1.9;
+    }
+
+    .reason-footer {
+        margin-top: 40px;
+    }
+
+    .reason-footer p {
+        font-size: 12px;
+
+        line-height: 1.6;
+    }
+
+    .back-button {
+        right: 15px;
+        bottom: 15px;
+
+        padding:
+            9px 15px;
+
+        font-size: 12px;
+    }
+}
+
+/* ===============================
+   LOVE PAGE INTRO ANIMATION
+================================ */
+
+body {
+    opacity: 0;
+    animation: pageEnter 0.8s ease forwards;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* Header */
+
+.reason-header {
+    opacity: 0;
+
+    transform:
+        translateY(20px)
+        scale(0.96);
+
+    animation:
+        loveHeaderIn 1.2s
+        cubic-bezier(.2,.8,.2,1)
+        0.5s forwards;
+}
+
+@keyframes loveHeaderIn {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translateY(20px)
+            scale(0.96);
+    }
+
+    60% {
+        opacity: 1;
+
+        transform:
+            translateY(-3px)
+            scale(1.02);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* Small heart */
+
+.small-heart {
+    animation:
+        introHeartBeat 1.8s
+        ease-in-out
+        1s infinite;
+}
+
+@keyframes introHeartBeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+
+/* ===============================
+   SHAYRI CARDS
+================================ */
+
+.poem-card {
+    opacity: 0;
+
+    transform:
+        translateY(35px)
+        scale(0.97);
+}
+
+
+/* First */
+
+.poem-card:nth-child(1) {
+    animation:
+        poemEnter 1s
+        cubic-bezier(.2,.8,.2,1)
+        1.4s forwards;
+}
+
+
+/* Second */
+
+.poem-card:nth-child(2) {
+    animation:
+        poemEnter 1s
+        cubic-bezier(.2,.8,.2,1)
+        1.7s forwards;
+}
+
+
+/* Third */
+
+.poem-card:nth-child(3) {
+    animation:
+        poemEnter 1s
+        cubic-bezier(.2,.8,.2,1)
+        2s forwards;
+}
+
+
+@keyframes poemEnter {
+
+    0% {
+        opacity: 0;
+
+        transform:
+            translateY(35px)
+            scale(0.97);
+    }
+
+    60% {
+        opacity: 1;
+
+        transform:
+            translateY(-3px)
+            scale(1.01);
+    }
+
+    100% {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* Footer */
+
+.reason-footer {
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    animation:
+        footerEnter 1s ease
+        2.5s forwards;
+}
+
+@keyframes footerEnter {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Back button */
+
+.back-button {
+    opacity: 0;
+
+    animation:
+        backEnter 0.8s ease
+        2.8s forwards;
+}
+
+@keyframes backEnter {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/*==========================
+  BACK BUTTON
+==========================*/
+
+.back{
+
+position:fixed;
+
+left:25px;
+
+bottom:25px;
+
+z-index:9999;
+
+}
+
+.back a{
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+padding:14px 28px;
+
+border-radius:50px;
+
+text-decoration:none;
+
+background:linear-gradient(
+45deg,
+#ff2d7a,
+#ff5fa2
+);
+
+color:white;
+
+font-weight:600;
+
+transition:.35s;
+
+box-shadow:
+0 0 20px rgba(255,45,122,.4);
+
+}
+
+.back a:hover{
+
+transform:translateY(-4px);
+
+box-shadow:
+0 0 35px rgba(255,45,122,.7);
+
+}
+#skipBtn{
+
+position:absolute;
+
+right:20px;
+top:20px;
+
+padding:8px 18px;
+
+border:none;
+border-radius:25px;
+
+background:#ff2d7a;
+
+color:#fff;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+#skipBtn:hover{
+
+transform:scale(1.05);
+
+}

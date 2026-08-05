@@ -1,0 +1,650 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family:
+        "Poppins",
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+body {
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(255, 45, 122, 0.20),
+            transparent 45%
+        ),
+        #050505;
+
+    color: #fff;
+
+    isolation: isolate;
+}
+
+
+/* =========================
+   BACKGROUND GLOW
+========================= */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    width: 380px;
+    height: 380px;
+
+    top: -170px;
+    right: -130px;
+
+    border-radius: 50%;
+
+    background: #ff2d7a;
+
+    opacity: .20;
+
+    filter: blur(90px);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    width: 330px;
+    height: 330px;
+
+    bottom: -150px;
+    left: -120px;
+
+    border-radius: 50%;
+
+    background: #ff7eb3;
+
+    opacity: .14;
+
+    filter: blur(85px);
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+
+/* =========================
+   STARS
+========================= */
+
+.stars {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+.star {
+
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: #fff;
+
+    opacity: .5;
+
+    animation: fall linear infinite;
+
+    will-change: transform;
+}
+
+@keyframes fall {
+
+    0% {
+        transform: translate3d(0, -20px, 0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: .7;
+    }
+
+    100% {
+        transform: translate3d(0, 105vh, 0);
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+.title {
+
+    position: absolute;
+
+    top: 35px;
+
+    font-size: 34px;
+
+    font-weight: 700;
+
+    text-align: center;
+
+    text-shadow:
+        0 0 12px rgba(255, 45, 122, .8);
+
+    z-index: 10;
+}
+
+
+/* =========================
+   CAKE
+========================= */
+
+.cake-area {
+
+    position: relative;
+
+    z-index: 5;
+
+    transform: translateZ(0);
+}
+
+#cake {
+
+    display: block;
+
+    width: 420px;
+
+    max-width: 85vw;
+
+    pointer-events: none;
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+
+    filter:
+        drop-shadow(
+            0 0 22px
+            rgba(255, 77, 166, .55)
+        );
+
+    transition:
+        filter .25s ease;
+
+    transform: translateZ(0);
+}
+
+
+/* =========================
+   KNIFE
+========================= */
+
+#knife {
+
+    position: absolute;
+
+    right: 60px;
+    bottom: 70px;
+
+    width: 175px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+
+    transform:
+        rotate(45deg)
+        translateZ(0);
+
+    cursor: grab;
+
+    z-index: 20;
+
+    user-select: none;
+
+    touch-action: none;
+
+    will-change:
+        left,
+        top,
+        transform;
+}
+
+#knife:active {
+    cursor: grabbing;
+}
+
+
+/* =========================
+   BLADE
+========================= */
+
+.blade {
+
+    position: relative;
+
+    width: 125px;
+    height: 13px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #fff,
+            #e8e8e8 30%,
+            #bcbcbc 55%,
+            #fff
+        );
+
+    clip-path:
+        polygon(
+            0 50%,
+            15% 0,
+            94% 0,
+            100% 50%,
+            94% 100%,
+            15% 100%
+        );
+
+    border-radius: 2px;
+
+    box-shadow:
+        0 0 7px
+        rgba(255,255,255,.35);
+
+    overflow: hidden;
+}
+
+.blade::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -30px;
+
+    width: 20px;
+    height: 100%;
+
+    background:
+        rgba(255,255,255,.75);
+
+    transform:
+        skewX(-20deg);
+
+    animation:
+        knifeShine 2.5s linear infinite;
+}
+
+@keyframes knifeShine {
+
+    0% {
+        left: -30px;
+    }
+
+    100% {
+        left: 150px;
+    }
+}
+
+
+/* =========================
+   HANDLE
+========================= */
+
+.handle {
+
+    width: 48px;
+    height: 24px;
+
+    margin-left: -3px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #4b2d19,
+            #171717
+        );
+
+    border-radius:
+        0 10px 10px 0;
+
+    position: relative;
+
+    box-shadow:
+        0 0 6px
+        rgba(0,0,0,.5);
+}
+
+
+/* Rivets */
+
+.handle::before,
+.handle::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: #d7d7d7;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+}
+
+.handle::before {
+    left: 11px;
+}
+
+.handle::after {
+    right: 11px;
+}
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+#message {
+
+    position: absolute;
+
+    bottom: 45px;
+
+    left: 50%;
+
+    transform:
+        translate(-50%, 20px);
+
+    font-size: 28px;
+
+    font-weight: 600;
+
+    color: #ffd5e8;
+
+    opacity: 0;
+
+    transition:
+        opacity .4s ease,
+        transform .4s ease;
+
+    text-align: center;
+
+    white-space: nowrap;
+
+    text-shadow:
+        0 0 15px
+        rgba(255,45,122,.8);
+
+    z-index: 30;
+}
+
+#message.show {
+
+    opacity: 1;
+
+    transform:
+        translate(-50%, 0);
+}
+
+
+/* =========================
+   FIREWORKS
+========================= */
+
+#fireworks {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+
+    z-index: 999;
+
+    display: none;
+}
+
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+.back {
+
+    position: fixed;
+
+    left: 25px;
+    bottom: 25px;
+
+    z-index: 9999;
+}
+
+.back a {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 14px 28px;
+
+    border-radius: 50px;
+
+    text-decoration: none;
+
+    background:
+        linear-gradient(
+            45deg,
+            #ff2d7a,
+            #ff5fa2
+        );
+
+    color: white;
+
+    font-weight: 600;
+
+    box-shadow:
+        0 0 18px
+        rgba(255,45,122,.4);
+
+    touch-action: manipulation;
+}
+
+
+/* =========================
+   DESKTOP
+========================= */
+
+@media (min-width: 769px) {
+
+    #cake {
+        width: 430px;
+    }
+
+    #knife {
+
+        width: 185px;
+        height: 34px;
+
+        right: 60px;
+        bottom: 70px;
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .title {
+
+        top: 20px;
+
+        width: 100%;
+
+        padding: 0 15px;
+
+        font-size: 22px;
+    }
+
+    #cake {
+
+        width: 300px;
+
+        max-width: 82vw;
+    }
+
+    #knife {
+
+        width: 140px;
+        height: 28px;
+
+        right: 12px;
+        bottom: 65px;
+    }
+
+    .blade {
+
+        width: 98px;
+        height: 10px;
+    }
+
+    .handle {
+
+        width: 38px;
+        height: 20px;
+    }
+
+    .handle::before,
+    .handle::after {
+
+        width: 4px;
+        height: 4px;
+    }
+
+    #message {
+
+        width: 90%;
+
+        bottom: 30px;
+
+        font-size: 20px;
+
+        white-space: normal;
+    }
+
+    .back {
+
+        left: 15px;
+        bottom: 15px;
+    }
+
+    .back a {
+
+        padding: 11px 21px;
+
+        font-size: 14px;
+    }
+}
+
+
+/* =========================
+   SMALL IPHONE
+========================= */
+
+@media (max-width: 380px) {
+
+    .title {
+        font-size: 20px;
+    }
+
+    #cake {
+        width: 280px;
+    }
+
+    #knife {
+
+        right: 8px;
+        bottom: 60px;
+
+        transform:
+            rotate(45deg)
+            translateZ(0)
+            scale(.9);
+    }
+
+    #message {
+        font-size: 18px;
+    }
+}
+
+
+/* =========================
+   REDUCE MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .star,
+    .blade::after {
+
+        animation: none;
+    }
+}

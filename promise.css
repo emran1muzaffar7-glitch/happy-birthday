@@ -1,0 +1,633 @@
+/* =====================================================
+   PROMISE.CSS
+   ===================================================== */
+
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* BODY */
+
+body {
+
+    min-height: 100vh;
+
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+
+    color: white;
+
+    background:
+
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(255, 54, 135, 0.25),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(255, 54, 135, 0.18),
+            transparent 30%
+        ),
+
+        linear-gradient(
+            135deg,
+            #190912,
+            #050506,
+            #16070f
+        );
+
+    overflow-x: hidden;
+
+}
+
+
+/*==========================
+  BACK BUTTON
+==========================*/
+
+.back{
+
+position:fixed;
+
+left:25px;
+
+bottom:25px;
+
+z-index:9999;
+
+}
+
+.back a{
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+padding:14px 28px;
+
+border-radius:50px;
+
+text-decoration:none;
+
+background:linear-gradient(
+45deg,
+#ff2d7a,
+#ff5fa2
+);
+
+color:white;
+
+font-weight:600;
+
+transition:.35s;
+
+box-shadow:
+0 0 20px rgba(255,45,122,.4);
+
+}
+
+.back a:hover{
+
+transform:translateY(-4px);
+
+box-shadow:
+0 0 35px rgba(255,45,122,.7);
+
+}
+#skipBtn{
+
+position:absolute;
+
+right:20px;
+top:20px;
+
+padding:8px 18px;
+
+border:none;
+border-radius:25px;
+
+background:#ff2d7a;
+
+color:#fff;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+#skipBtn:hover{
+
+transform:scale(1.05);
+
+}
+
+
+/* FLOATING HEARTS */
+
+.floating-heart {
+
+    position: fixed;
+
+    color: #ff4f91;
+
+    opacity: 0.25;
+
+    font-size: 50px;
+
+    pointer-events: none;
+
+    animation: floatHeart 4s ease-in-out infinite;
+
+}
+
+
+.heart-one {
+    left: 8%;
+    top: 20%;
+}
+
+
+.heart-two {
+    right: 9%;
+    top: 65%;
+
+    font-size: 35px;
+
+    animation-delay: 1s;
+}
+
+
+.heart-three {
+    left: 18%;
+    bottom: 12%;
+
+    font-size: 30px;
+
+    animation-delay: 2s;
+}
+
+
+@keyframes floatHeart {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+}
+
+
+/* MAIN */
+
+.promise-page {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 80px 20px;
+
+}
+
+
+/* =====================================================
+   CLOSED PROMISE
+   ===================================================== */
+
+.closed-promise {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 25px;
+
+    transition: 0.5s ease;
+
+}
+
+
+/* ENVELOPE */
+
+.promise-envelope {
+
+    position: relative;
+
+    width: 340px;
+
+    height: 220px;
+
+    filter:
+        drop-shadow(
+            0 15px 30px rgba(255, 42, 125, 0.25)
+        );
+
+}
+
+
+.promise-body {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ff5797,
+            #c72d6b
+        );
+
+    border-radius: 12px;
+
+    border: 2px solid #ff76ae;
+
+    z-index: 2;
+
+}
+
+
+.promise-top {
+
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 0;
+    height: 0;
+
+    border-left: 170px solid transparent;
+    border-right: 170px solid transparent;
+
+    border-top: 115px solid #ff83b4;
+
+    z-index: 4;
+
+}
+
+
+.promise-heart {
+
+    font-size: 45px;
+
+    color: white;
+
+    text-shadow:
+        0 0 20px rgba(255,255,255,0.6);
+
+    margin-top: 30px;
+
+}
+
+
+.promise-body p {
+
+    margin-top: 5px;
+
+    font-size: 20px;
+
+    font-weight: 600;
+
+}
+
+
+.promise-body span {
+
+    margin-top: 5px;
+
+    font-size: 13px;
+
+    color: #ffe5ef;
+
+}
+
+
+/* OPEN BUTTON */
+
+#openPromiseButton {
+
+    border: none;
+
+    padding: 12px 25px;
+
+    border-radius: 25px;
+
+    background: #ff4f91;
+
+    color: white;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 20px rgba(255, 79, 145, 0.3);
+
+    transition: 0.25s ease;
+
+}
+
+
+#openPromiseButton:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 0 28px rgba(255, 79, 145, 0.6);
+
+}
+
+
+/* =====================================================
+   OPEN PROMISE
+   ===================================================== */
+
+.open-promise {
+
+    display: none;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 22px;
+
+    width: 100%;
+
+    max-width: 650px;
+
+    animation: promiseAppear 0.6s ease;
+
+}
+
+
+.open-promise.show {
+    display: flex;
+}
+
+
+@keyframes promiseAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px)
+            scale(0.96);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+}
+
+
+/* PAPER */
+
+.promise-paper {
+
+    width: 100%;
+
+    padding: 45px 50px;
+
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fff8fb,
+            #ffeef5
+        );
+
+    color: #321a25;
+
+    border: 2px solid #ff72a7;
+
+    box-shadow:
+
+        0 20px 60px rgba(0,0,0,0.45),
+
+        0 0 30px rgba(255, 79, 145, 0.25);
+
+}
+
+
+/* HEART */
+
+.paper-heart {
+
+    text-align: center;
+
+    color: #ff4f91;
+
+    font-size: 28px;
+
+    margin-bottom: 12px;
+
+}
+
+
+/* TITLE */
+
+.promise-paper h1 {
+
+    text-align: center;
+
+    color: #d93475;
+
+    font-size: 29px;
+
+    margin-bottom: 30px;
+
+}
+
+
+/* CONTENT */
+
+.promise-content {
+
+    font-size: 16px;
+
+    line-height: 1.9;
+
+}
+
+
+.promise-content p {
+
+    margin-bottom: 20px;
+
+}
+
+
+.signature {
+
+    text-align: right;
+
+    color: #d93475;
+
+    font-weight: 700;
+
+    font-size: 18px;
+
+}
+
+
+/* FOOTER */
+
+.paper-footer {
+
+    margin-top: 30px;
+
+    padding-top: 18px;
+
+    border-top: 1px solid #f1bfd2;
+
+    text-align: center;
+
+    color: #e05289;
+
+    font-size: 13px;
+
+}
+
+
+/* CLOSE BUTTON */
+
+.close-promise-button {
+
+    border: 1px solid #ff4f91;
+
+    background: rgba(255, 79, 145, 0.10);
+
+    color: #ff75a9;
+
+    padding: 10px 22px;
+
+    border-radius: 22px;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+
+}
+
+
+.close-promise-button:hover {
+
+    background: #ff4f91;
+
+    color: white;
+
+}
+
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+
+@media (max-width: 600px) {
+
+    .promise-page {
+
+        padding: 75px 15px 35px;
+
+    }
+
+
+    .promise-envelope {
+
+        width: 290px;
+
+        height: 185px;
+
+    }
+
+
+    .promise-top {
+
+        border-left-width: 145px;
+        border-right-width: 145px;
+        border-top-width: 95px;
+
+    }
+
+
+    .promise-paper {
+
+        padding: 30px 22px;
+
+        border-radius: 13px;
+
+    }
+
+
+    .promise-paper h1 {
+
+        font-size: 24px;
+
+    }
+
+
+    .promise-content {
+
+        font-size: 14px;
+
+        line-height: 1.8;
+
+    }
+
+
+    .back-button {
+
+        top: 12px;
+        left: 12px;
+
+        font-size: 12px;
+
+    }
+
+}

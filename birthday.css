@@ -1,0 +1,621 @@
+/* ===============================
+   BIRTHDAY.CSS
+   =============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    overflow: hidden;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #030306;
+    color: white;
+}
+
+
+/* =========================================
+   INTRO
+========================================= */
+
+.intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255, 50, 135, 0.10),
+            transparent 30%
+        ),
+        #000;
+
+    transition:
+        opacity 0.45s ease,
+        visibility 0.45s ease;
+}
+
+
+/* =========================================
+   HEART BUTTON
+========================================= */
+
+.intro-heart-button {
+    width: 115px;
+    height: 115px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    color: white;
+
+    font-size: 70px;
+    line-height: 1;
+
+    cursor: pointer;
+    user-select: none;
+
+    background:
+        radial-gradient(
+            circle at 35% 28%,
+            #ffb8d5,
+            #ff4f91 52%,
+            #d71963 100%
+        );
+
+    box-shadow:
+        0 0 15px #ff438c,
+        0 0 35px rgba(255, 67, 140, 0.75),
+        0 0 80px rgba(255, 67, 140, 0.35);
+
+    animation:
+        heartFloat 2s ease-in-out infinite;
+
+    transition:
+        transform 0.18s ease,
+        opacity 0.35s ease,
+        box-shadow 0.25s ease;
+}
+
+
+/* normal breathing */
+
+@keyframes heartFloat {
+
+    0%,
+    100% {
+        transform: scale(0.96);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+
+/* mouse */
+
+.intro-heart-button:hover {
+    box-shadow:
+        0 0 20px #ff438c,
+        0 0 45px rgba(255, 67, 140, 0.9),
+        0 0 100px rgba(255, 67, 140, 0.4);
+}
+
+
+/* clicked */
+
+.intro-heart-button.clicked {
+    animation: none;
+
+    transform:
+        scale(0.78);
+
+    box-shadow:
+        0 0 25px #ff438c,
+        0 0 60px rgba(255, 67, 140, 0.9);
+
+    opacity: 1;
+}
+
+
+/* =========================================
+   HEART GOING AWAY
+========================================= */
+
+.intro-heart-button.zoom {
+
+    animation: none;
+
+    transform:
+        scale(12);
+
+    opacity: 0;
+
+    transition:
+        transform 1.35s cubic-bezier(.18,.72,.15,1),
+        opacity 0.45s ease 0.95s;
+}
+
+
+/* =========================================
+   INTRO DISAPPEARS
+========================================= */
+
+.intro-screen.finished {
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   BIRTHDAY SCREEN
+========================================= */
+
+.birthday-screen {
+    position: fixed;
+    inset: 0;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255, 45, 130, 0.13),
+            transparent 40%
+        ),
+        #030306;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0.35s ease;
+}
+
+.birthday-screen.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================================
+   LETTER RAIN
+========================================= */
+
+.letter-rain {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+.rain-letter {
+    position: absolute;
+
+    top: -60px;
+
+    color: #ff4f91;
+
+    font-weight: 700;
+
+    line-height: 1;
+
+    opacity: 0.8;
+
+    text-shadow:
+        0 0 7px rgba(255, 79, 145, 0.8),
+        0 0 18px rgba(255, 79, 145, 0.35);
+
+    animation:
+        letterFall linear forwards;
+}
+
+@keyframes letterFall {
+
+    from {
+        transform:
+            translateY(-80px);
+    }
+
+    to {
+        transform:
+            translateY(115vh);
+    }
+}
+
+
+/* =========================================
+   COUNTDOWN
+========================================= */
+
+.countdown {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #ff72a8;
+
+    font-size:
+        clamp(80px, 18vw, 190px);
+
+    font-weight: 800;
+
+    text-shadow:
+        0 0 20px #ff4f91,
+        0 0 60px rgba(255, 79, 145, 0.7);
+
+    z-index: 5;
+
+    opacity: 0;
+}
+
+.countdown.show {
+    animation:
+        countdownPop 0.9s ease;
+}
+
+@keyframes countdownPop {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+
+    35% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.4);
+    }
+}
+
+
+/* =========================================
+   BIRTHDAY WORDS
+========================================= */
+
+.birthday-words {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+
+    z-index: 6;
+
+    pointer-events: none;
+}
+
+.birthday-word {
+    position: absolute;
+
+    color: #ff72a8;
+
+    font-size:
+        clamp(40px, 9vw, 100px);
+
+    font-weight: 900;
+
+    letter-spacing: 5px;
+
+    opacity: 0;
+
+    transform: scale(0.3);
+
+    text-align: center;
+
+    text-shadow:
+        0 0 15px #ff4f91,
+        0 0 45px rgba(255, 79, 145, 0.6);
+}
+
+.birthday-word.show {
+    animation:
+        wordAppear 1.5s ease forwards;
+}
+
+.birthday-word.hide {
+    animation:
+        wordDisappear 0.8s ease forwards;
+}
+
+@keyframes wordAppear {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes wordDisappear {
+
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(1.4);
+    }
+}
+
+
+/* =========================================
+   PHOTO HEART
+========================================= */
+
+.photo-heart {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: min(600px, 82vw);
+    height: min(520px, 62vh);
+
+    transform:
+        translate(-50%, -50%)
+        scale(0.75);
+
+    opacity: 0;
+
+    z-index: 15;
+
+    transition:
+        opacity 1s ease,
+        transform 3s cubic-bezier(.2,.8,.2,1);
+}
+
+.photo-heart.show {
+    opacity: 1;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+}
+
+
+/* =========================================
+   PHOTOS
+========================================= */
+
+.heart-photo {
+    position: absolute;
+
+    width: 68px;
+    height: 68px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        scale(0.15);
+
+    opacity: 0;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+
+    border: 3px solid #ffd6e7;
+
+    background: #111;
+
+    box-shadow:
+        0 0 8px #ff3f88,
+        0 0 18px rgba(255, 63, 136, 0.75);
+
+    transition:
+        left 2.8s cubic-bezier(.2,.8,.2,1),
+        top 2.8s cubic-bezier(.2,.8,.2,1),
+        transform 2.8s cubic-bezier(.2,.8,.2,1),
+        opacity 1.2s ease;
+}
+
+.heart-photo.show {
+    opacity: 1;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+}
+
+.heart-photo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.birthday-back {
+    position: absolute;
+
+    right: 25px;
+    bottom: 25px;
+
+    z-index: 20;
+
+    padding: 10px 18px;
+
+    border-radius: 22px;
+
+    border: 1px solid #ff4f91;
+
+    background:
+        rgba(255, 79, 145, 0.12);
+
+    color: #ff72a8;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform:
+        translateY(15px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease,
+        background 0.25s ease;
+}
+
+.birthday-back.show {
+    opacity: 1;
+
+    pointer-events: auto;
+
+    transform:
+        translateY(0);
+}
+
+.birthday-back:hover {
+    background: #ff4f91;
+
+    color: white;
+
+    box-shadow:
+        0 0 20px rgba(255, 79, 145, 0.6);
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .intro-heart-button {
+        width: 92px;
+        height: 92px;
+
+        font-size: 58px;
+    }
+
+    .intro-heart-button.zoom {
+        transform: scale(15);
+    }
+
+    .birthday-word {
+        font-size:
+            clamp(34px, 12vw, 65px);
+
+        letter-spacing: 2px;
+    }
+
+    .photo-heart {
+        width: 94vw;
+        height: 55vh;
+    }
+
+    .heart-photo {
+        width: 52px;
+        height: 52px;
+
+        border-radius: 9px;
+
+        border-width: 2px;
+    }
+
+    .birthday-back {
+        right: 15px;
+        bottom: 15px;
+
+        padding: 9px 15px;
+
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+    .intro-heart-button {
+        width: 84px;
+        height: 84px;
+
+        font-size: 52px;
+    }
+
+    .intro-heart-button.zoom {
+        transform: scale(14);
+    }
+
+    .birthday-word {
+        font-size: 31px;
+    }
+
+    .heart-photo {
+        width: 48px;
+        height: 48px;
+    }
+}
+
