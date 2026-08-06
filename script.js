@@ -5,10 +5,10 @@
    ========================= */
 
 // Real birthday date:
-// const unlockDate = new Date("August 10, 2026 00:00:00").getTime();
+ const unlockDate = new Date("August 10, 2026 00:00:00").getTime();
 
 // Testing — 5 seconds:
-const unlockDate = Date.now() + 5000;
+//const unlockDate = Date.now() + 5000;
 
 
 /* =========================
